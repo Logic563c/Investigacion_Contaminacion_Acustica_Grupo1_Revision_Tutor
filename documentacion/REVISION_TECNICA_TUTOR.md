@@ -1,22 +1,30 @@
 # Aceptación técnica para revisión del tutor
 
-El cierre del 9 de diciembre de 2026 corresponde a la versión tecnológica `63818cf7560d7e844077e31e5d842d7d3822065b`. El informe de trabajo registra pruebas de un candidato anterior de esa rama y el cierre con su documentación final. El piloto científico sigue bloqueado.
+El prototipo del Grupo 1 registra una tarea visual Go/No-Go y permite vincular bloques con intervalos acústicos sintéticos. La demostración se ejecuta localmente. Este repositorio publica el código y la documentación. El aplicativo carece de un despliegue web público.
 
-| Comprobación registrada | Alcance |
+## Instalación limpia desde GitHub
+
+El 9 de diciembre de 2026, Amaro clonó desde GitHub el commit de revisión `8132e7bdc06223aeb4ec962a4d72cd5e42939d08` y ejecutó el perfil Docker en su computadora con una base PostgreSQL independiente. El equipo del tutor queda por comprobar.
+
+| Comprobación | Resultado |
 | --- | --- |
-| Backend y herramientas instrumentales | 101 pruebas de backend sobre PostgreSQL y 44 de herramientas instrumentales en el entorno aislado. |
-| Navegador y compilación | 37 comprobaciones en la réplica nativa, 22 pantallas inspeccionadas automáticamente con axe-core y 64 módulos compilados por Vite. |
-| Docker Desktop en 8080 | Arranque del perfil independiente, seis migraciones, PostgreSQL saludable y servicio web local. La comprobación Docker cubrió el flujo de participante y la denegación de acceso no autenticado. Los recorridos autenticados se comprobaron en la réplica nativa. |
-| Conservación del histórico | Se cotejaron nueve proyecciones históricas en la réplica y se verificó la integridad de la instancia original en lectura durante el cierre. |
+| Integridad inicial | Los 155 archivos del clon coincidieron con el manifiesto SHA-256 de la revisión. |
+| Construcción y arranque | 29/29 etapas de compilación. PostgreSQL 16.14 saludable, DRF 3.18.3, React servido por nginx 1.30.8, seis migraciones y API de salud en modo demo. |
+| Navegador en Docker | 35 de 35 comprobaciones aprobadas. Recorridos de participante e investigador, autenticación y autorización, importación XLSX sintética, rechazo de duplicados, vinculación, cuatro visualizaciones Chart.js, equivalencia API–CSV y recuperación de sesión. |
+| Accesibilidad y adaptación | axe-core 4.11.1 examinó 21 pantallas con cero reglas con incidencias en esa ejecución. El panel se comprobó a 1440, 1024, 768, 390 y 320 px. El registro no mostró errores inesperados de JavaScript. |
+| Incidente de preparación | El primer intento de navegador se detuvo antes de abrir Chromium por falta de `libatomic.so.1` en la imagen temporal de Playwright. El segundo instaló `libatomic1` y completó el recorrido. |
+| Backend en la copia de revisión | 101 pruebas aprobadas en la comprobación nativa limpia anterior. Este resultado corresponde a una ejecución distinta de la comprobación Docker. |
 
-[Cómo instalar y repetir las comprobaciones públicas](INSTALACION_LIMPIA_TUTOR.md) · [recorrido de demostración](GUIA_DEMOSTRACION_TUTOR.md) · [fuente de las pruebas de navegador](../e2e/prueba_navegador.py).
+[Instalación limpia](INSTALACION_LIMPIA_TUTOR.md) · [Recorrido de demostración](GUIA_DEMOSTRACION_TUTOR.md) · [Prueba de navegador](../e2e/prueba_navegador.py) · [Formato y procedencia CSV](EXPORTACION_CSV.md).
+
+## Antecedente del desarrollo tecnológico
+
+La aceptación de la línea de desarrollo `63818cf7560d7e844077e31e5d842d7d3822065b` registró 101 pruebas de backend, 44 instrumentales y 37 comprobaciones en la réplica nativa, con 22 pantallas examinadas por axe-core. Esas cifras describen ese alcance, incluido el historial de demostración. Los recuentos de las distintas ejecuciones se informan por separado.
 
 ## Instrumentación WT1355A
 
-La comprobación previa recuperó 120 registros vía USB HID y verificó el flujo de importación aislado, la serie, la duplicación y la exportación. La instancia de demostración pública permite repetir la ruta de importación acústica y vinculación con el XLSX sintético generado por el prototipo. El banco instrumental queda desactivado en esa instalación. El formato nativo de SoundLab, la semántica temporal de las lecturas, la sincronización y la aptitud metrológica siguen pendientes.
+La comprobación privada recuperó 120 registros por USB HID y verificó importación autenticada, rechazo de duplicados, gráfica y exportación con procedencia en una réplica nativa. Los niveles se describen como **niveles indicados**. La semántica temporal, sincronización, formato nativo SoundLab y aptitud metrológica siguen pendientes.
 
-La evaluación de usabilidad con personas, la apertura de CSV en Excel de escritorio, la autorización científica y la revisión cruzada del equipo están pendientes.
+La copia de revisión usa datos sintéticos o de demostración y mantiene desactivado el banco instrumental por defecto. **El piloto científico sigue bloqueado.** La usabilidad con personas, la apertura en Excel de escritorio y la aprobación científica tienen comprobaciones propias pendientes.
 
-[Captura del inicio de demostración](evidencias_sprint4/pantallas/00_inicio.png) · [pantalla de práctica](evidencias_sprint4/pantallas/05_practica.png).
-
-En la copia de revisión se repitió la prueba con PostgreSQL vacío. Pasaron las 101 pruebas de backend y 35 de 35 comprobaciones de navegador, con 21 pantallas verificadas por axe-core. El recorrido cubrió participante, investigador, XLSX sintético, panel y exportaciones. La configuración Compose se validó para el perfil aislado. El arranque Docker de esta copia queda pendiente de confirmar en el equipo del tutor. [Guía para repetir la prueba](INSTALACION_LIMPIA_TUTOR.md#recorrido-automatizado-de-navegador).
+[Inicio de demostración](evidencias_sprint4/pantallas/00_inicio.png) · [Pantalla de práctica](evidencias_sprint4/pantallas/05_practica.png).

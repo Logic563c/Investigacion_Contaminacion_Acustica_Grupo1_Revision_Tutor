@@ -22,7 +22,7 @@ El objetivo de investigación es evaluar esa relación mediante medidas acústic
 | Planificación de los cuatro sprints | [Actividades ACT-01 a ACT-18](documentacion/PLANIFICACION_SPRINTS_TUTOR.md) |
 | Arquitectura y diagramas | [Arquitectura general](arquitectura/svg/A_Arquitectura_General.svg) · [modelo de datos](arquitectura/svg/F_ER_Simplificado.svg) · [despliegue](arquitectura/svg/C_Despliegue.svg) · [diagramas editables](arquitectura/editables/) |
 
-La versión U1–U2 es un borrador de revisión. Jeremy tiene pendiente contrastar la sección de implementación con el cierre técnico, revisar las observaciones U1 y verificar la compilación en Overleaf. La integración del nuevo cribado bibliográfico continúa pendiente.
+La versión U1–U2 es un borrador de revisión. Quedan pendientes el contraste académico de la sección de implementación con el cierre técnico, la revisión de las observaciones U1 y la comprobación de la compilación en Overleaf. La integración del nuevo cribado bibliográfico continúa pendiente.
 
 ## Ejecutar y comprobar el prototipo
 
