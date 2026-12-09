@@ -34,8 +34,9 @@ function Exportaciones({ filtros, alError }) {
     setOcupado(tipo)
     setMensaje(null)
     try {
-      await api.descargarCsv(tipo, tipo === 'diccionario' ? {} : filtros)
-      setMensaje({ tipo: 'exito', texto: `Descarga iniciada · ${ARCHIVOS[tipo]}.` })
+      if (tipo === 'excel') await api.descargarExcel(filtros)
+      else await api.descargarCsv(tipo, tipo === 'diccionario' ? {} : filtros)
+      setMensaje({ tipo: 'exito', texto: `Descarga iniciada · ${tipo === 'excel' ? 'Excel' : ARCHIVOS[tipo]}.` })
     } catch (error) {
       alError(error)
       setMensaje({ tipo: 'error', texto: error.message })
@@ -44,10 +45,14 @@ function Exportaciones({ filtros, alError }) {
     }
   }
   return <section className="seccion exportaciones" aria-labelledby="titulo-exportar">
-    <h2 id="titulo-exportar">Exportar CSV</h2>
+    <h2 id="titulo-exportar">Exportar resultados</h2>
     <p>Alcance: {ENTORNOS[filtros.entorno]} · sesión seleccionada
       {filtros.bloque && ' · un bloque'}{filtros.version && ` · ${filtros.version}`}{filtros.estado && ` · ${ESTADOS[filtros.estado]}`}.</p>
     <p className="subtle">Los archivos acústicos incluyen todos los métodos guardados. Resultados por bloque usa v2 si está disponible y v1 como alternativa.</p>
+    <button type="button" className="btn" disabled={!!ocupado} onClick={() => descargar('excel')}>
+      {ocupado === 'excel' ? 'Descargando Excel…' : 'Descargar Excel (.xlsx)'}
+    </button>
+    <h3>Archivos CSV individuales</h3>
     <div className="acciones">
       {Object.entries(ARCHIVOS).map(([tipo, titulo]) => <button type="button" className="btn btn-sec" key={tipo}
         disabled={!!ocupado} onClick={() => descargar(tipo)}>{ocupado === tipo ? `Descargando ${titulo.toLowerCase()}…` : titulo}</button>)}
@@ -134,7 +139,7 @@ function ResultadosSesion({ id, filtros, alError }) {
           <p className="subtle id-sesion"><code>{id}</code></p></div>
         <div className="acciones">
           <span className="distintivo">{bloques.length} {bloques.length === 1 ? 'bloque' : 'bloques'}</span>
-          <a className="btn btn-sec" href="#titulo-exportar">Ir a descargas CSV</a>
+          <a className="btn btn-sec" href="#titulo-exportar">Ir a descargas</a>
         </div>
       </header>
       {bloques.length ? <>

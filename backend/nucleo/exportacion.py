@@ -132,6 +132,7 @@ INTERVALOS = {
     'fin_solapamiento_utc': (UTC, '', 'Extremo final exclusivo de la intersección.'),
 }
 ESQUEMAS = {'bloques': BLOQUES, 'ensayos': ENSAYOS, 'intervalos': INTERVALOS, 'vinculos': {**IDENTIDAD, **ACUSTICA}}
+COLUMNAS_DICCIONARIO = ('archivo', 'granularidad', 'columna', 'tipo', 'unidad', 'regla', 'nulo')
 GRANULARIDAD = {'bloques': 'Un bloque', 'ensayos': 'Un ensayo de un bloque',
                 'intervalos': 'Una medición de un vínculo (bloque y método)', 'vinculos': 'Un bloque y método de vínculo'}
 
@@ -204,15 +205,20 @@ def filas_diccionario():
                    'tipo': tipo, 'unidad': unidad, 'regla': regla, 'nulo': 'Celda vacía cuando no consta o no aplica.'}
 
 
+def valor_exportable(valor):
+    if isinstance(valor, datetime):
+        return valor.astimezone(timezone.utc).isoformat().replace('+00:00', 'Z')
+    if isinstance(valor, (dict, list)):
+        return json.dumps(valor, ensure_ascii=False, sort_keys=True, separators=(',', ':'))
+    return valor
+
+
 def celda_csv(valor):
     if valor is None:
         return ''
     if isinstance(valor, bool):
         return 'true' if valor else 'false'
-    if isinstance(valor, datetime):
-        return valor.astimezone(timezone.utc).isoformat().replace('+00:00', 'Z')
-    if isinstance(valor, (dict, list)):
-        valor = json.dumps(valor, ensure_ascii=False, sort_keys=True, separators=(',', ':'))
+    valor = valor_exportable(valor)
     if isinstance(valor, str) and valor:
         # Normalización solo para detectar marcadores de fórmula; el dato se conserva textual.
         normalizado = unicodedata.normalize('NFKC', valor)

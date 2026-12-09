@@ -28,3 +28,7 @@ La comprobación privada recuperó 120 registros por USB HID y verificó importa
 La copia de revisión usa datos sintéticos o de demostración y mantiene desactivado el banco instrumental por defecto. **El piloto científico sigue bloqueado.** La usabilidad con personas, la apertura en Excel de escritorio y la aprobación científica tienen comprobaciones propias pendientes.
 
 [Inicio de demostración](evidencias_sprint4/pantallas/00_inicio.png) · [Pantalla de práctica](evidencias_sprint4/pantallas/05_practica.png).
+
+## Seguimiento de exportaciones
+
+La consulta del investigador incorpora un XLSX integrado con datos y metadatos del alcance seleccionado. La exportación reutiliza los datos, permisos y filtros del CSV. La prueba selectiva verificó equivalencia API–CSV–XLSX y la descarga autenticada en navegador a 1440, 390 y 320 px. Excel de escritorio se verifica por separado. En el entorno privado también se completó el recorrido autenticado del banco en Docker con 120 niveles y control de duplicados. La copia de revisión conserva el banco desactivado por defecto y el piloto científico bloqueado. [Formato y uso](EXPORTACION_CSV.md).

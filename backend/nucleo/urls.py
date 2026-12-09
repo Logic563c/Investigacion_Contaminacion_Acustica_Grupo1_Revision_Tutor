@@ -24,6 +24,7 @@ rutas_investigador = [
     path('investigador/sesiones/<uuid:sesion_id>/resultados/', views_resultados.resultados_sesion),
     path('investigador/sesiones/<uuid:sesion_id>/importaciones/', views_resultados.importaciones_sesion),
     path('investigador/bloques/<uuid:bloque_id>/intervalos/<slug:metodo>/', views_resultados.intervalos),
+    path('investigador/exportaciones/resultados.xlsx', views_resultados.descargar_excel),
     path('investigador/exportaciones/<slug:tipo>.csv', views_resultados.descargar),
     path('investigador/instrumentacion/', views_instrumental.tomas),
     path('investigador/instrumentacion/importaciones/', views_instrumental.importar),

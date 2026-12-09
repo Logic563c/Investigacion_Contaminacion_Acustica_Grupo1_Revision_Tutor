@@ -75,7 +75,7 @@ def test_resultados_protegidos_para_anonimo_y_usuario_sin_rol(muestra):
     cliente = APIClient()
     urls = [f'{RAIZ}sesiones/', f'{RAIZ}sesiones/{s.pk}/resultados/',
             f'{RAIZ}sesiones/{s.pk}/importaciones/', f'{RAIZ}bloques/{b.pk}/intervalos/{v1.metodo_ventana}/',
-            *(f'{RAIZ}exportaciones/{k}.csv' for k in [*ESQUEMAS, 'diccionario'])]
+            *(f'{RAIZ}exportaciones/{k}.csv' for k in [*ESQUEMAS, 'diccionario']), f'{RAIZ}exportaciones/resultados.xlsx']
     assert all(cliente.get(url).status_code == 403 for url in urls)
     cliente.force_login(get_user_model().objects.create_user(username='sin_rol'))
     assert all(cliente.get(url).status_code == 403 for url in urls)
@@ -173,3 +173,67 @@ def test_numeros_firmados_y_nulos_no_se_convierten_en_texto_o_cero():
     assert celda_csv(-2.0) == -2.0
     assert celda_csv(None) == ''
     assert celda_csv('Aula, conversación "de prueba"') == 'Aula, conversación "de prueba"'
+
+
+@pytest.mark.django_db(transaction=True)
+def test_xlsx_equivale_a_csv_y_api_con_filtros(investigador, muestra):
+    from decimal import Decimal
+    from zipfile import ZipFile
+
+    from openpyxl import load_workbook
+
+    sesion, bloque, _, vinculo, _ = muestra
+    filtros = {'sesion': sesion.pk, 'bloque': bloque.pk, 'metodo': vinculo.metodo_ventana}
+    respuesta = investigador.get(f'{RAIZ}exportaciones/resultados.xlsx', filtros)
+    assert respuesta.status_code == 200
+    assert respuesta['Content-Type'] == 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+    assert respuesta['Content-Disposition'] == 'attachment; filename="resultados-demo.xlsx"'
+    assert 'no-store' in respuesta['Cache-Control']
+    archivo = b''.join(respuesta.streaming_content)
+    with ZipFile(io.BytesIO(archivo)) as zip_xlsx:
+        assert not any('vba' in nombre.lower() or nombre.startswith('xl/externalLinks/') for nombre in zip_xlsx.namelist())
+    libro = load_workbook(io.BytesIO(archivo))
+    correspondencia = {'bloques': 'Bloques', 'ensayos': 'Ensayos', 'intervalos': 'Intervalos acústicos',
+                       'vinculos': 'Vinculaciones', 'diccionario': 'Diccionario'}
+    assert libro.sheetnames == [*correspondencia.values(), 'Metadatos']
+    for tipo, hoja in correspondencia.items():
+        lector, csv_original = descarga(investigador, tipo, filtros)
+        datos = list(libro[hoja].values)
+        assert list(datos[0]) == lector.fieldnames
+        assert len(datos) - 1 == len(csv_original)
+        assert libro[hoja].freeze_panes == 'A2' and libro[hoja].auto_filter.ref == libro[hoja].dimensions
+        assert all(c.data_type != 'f' for fila in libro[hoja].iter_rows() for c in fila)
+        for valores, fila_csv in zip(datos[1:], csv_original, strict=True):
+            for columna, xlsx in zip(datos[0], valores, strict=True):
+                original = fila_csv[columna]
+                if xlsx is None:
+                    assert original == ''
+                elif isinstance(xlsx, bool):
+                    assert str(xlsx).lower() == original
+                elif isinstance(xlsx, (int, float)):
+                    assert Decimal(str(xlsx)) == Decimal(original)
+                else:
+                    assert original in (xlsx, "'" + xlsx)
+    datos = dict(zip(next(libro['Bloques'].values), list(libro['Bloques'].values)[1], strict=True))
+    api = investigador.get(f'/api/bloques/{bloque.pk}/metricas/').json()
+    assert datos['codigo_participante'] == '=DEMOÁ'
+    assert datos['bloque_id'] == str(bloque.pk) and isinstance(datos['importacion_id'], str)
+    assert datos['inicio_utc'] == '2026-11-24T13:47:36.435152Z'
+    assert datos['percepcion_id'] is None and datos['laeq_dba'] == 60.306
+    assert Decimal(str(datos['mediana_latencia_ms'])) == Decimal(str(api['metricas']['mediana_latencia_ms']))
+    meta = dict(list(libro['Metadatos'].values)[1:])
+    assert meta['Entorno'] == 'demo' and meta['Método acústico'] == vinculo.metodo_ventana
+
+
+@pytest.mark.django_db(transaction=True)
+def test_xlsx_sin_datos_y_con_entorno_independiente(investigador, muestra):
+    from openpyxl import load_workbook
+
+    url = f'{RAIZ}exportaciones/resultados.xlsx'
+    assert investigador.get(url, {'entorno': 'todos'}).status_code == 400
+    assert investigador.get(f'{url}?entorno=demo&entorno=piloto').status_code == 400
+    respuesta = investigador.get(url, {'entorno': 'piloto'})
+    assert respuesta.status_code == 200
+    assert 'resultados-piloto.xlsx' in respuesta['Content-Disposition']
+    libro = load_workbook(io.BytesIO(b''.join(respuesta.streaming_content)))
+    assert all(hoja.max_row == 1 for hoja in libro.worksheets[:4])

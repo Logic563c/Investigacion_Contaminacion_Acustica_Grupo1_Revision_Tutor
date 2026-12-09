@@ -107,6 +107,7 @@ export const api = {
   abandonarInvestigador: id => solicitar(`/investigador/bloques/${id}/abandonar/`, {
     metodo: 'POST', cuerpo: { motivo: 'decision_investigador' },
   }),
+  descargarExcel: filtros => descargarArchivo(conFiltros('/investigador/exportaciones/resultados.xlsx', filtros), 'resultados.xlsx'),
   descargarCsv: (tipo, filtros) => descargarArchivo(conFiltros(`/investigador/exportaciones/${tipo}.csv`, filtros), `${tipo}.csv`),
   tomasInstrumentales: signal => solicitar('/investigador/instrumentacion/', { signal }),
   tomaInstrumental: (id, signal) => solicitar(`/investigador/instrumentacion/${id}/`, { signal }),

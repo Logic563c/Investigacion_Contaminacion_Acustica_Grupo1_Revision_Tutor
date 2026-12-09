@@ -11,3 +11,7 @@ Complete la [instalación limpia](INSTALACION_LIMPIA_TUTOR.md) y cree el usuario
 | 5. Cierre | Cierre la sesión del investigador y detenga el proyecto de demostración según el manual. |
 
 La demostración funciona a partir de una base vacía. El [resumen de aceptación](REVISION_TECNICA_TUTOR.md) documenta la comprobación anterior del histórico y del WT1355A. El piloto científico sigue bloqueado.
+
+## Descargar los resultados para Excel
+
+En **Panel de resultados**, seleccione la sesión o el bloque y use **Descargar Excel (.xlsx)**. El libro reúne resultados, ensayos, intervalos, vínculos, diccionario y metadatos. Los CSV individuales están disponibles para intercambio y análisis reproducible. [Formatos y filtros](EXPORTACION_CSV.md).

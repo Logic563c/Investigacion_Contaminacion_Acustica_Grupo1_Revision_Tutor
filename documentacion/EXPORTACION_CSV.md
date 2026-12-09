@@ -47,3 +47,11 @@ Para automatizar, descargue desde el navegador ya autenticado o use un cliente q
 6. La ficha vigente es la versión máxima disponible al consultar. El cuestionario histórico de sesión no se asigna retroactivamente a un bloque. Los archivos descargados en momentos distintos pueden reflejar cambios de ficha o nuevos vínculos. Para repetir un contraste, use el mismo bloque cerrado y conserve juntos los archivos descargados.
 
 Los datos sintéticos demuestran el cálculo, la persistencia y la exportación. Los gráficos y archivos son descriptivos y no respaldan inferencias científicas.
+
+## Libro Excel integrado
+
+En **Panel de resultados → Exportar resultados**, seleccione **Descargar Excel (.xlsx)** para abrir un libro con Bloques, Ensayos, Intervalos acústicos, Vinculaciones, Diccionario y Metadatos. Los CSV individuales conservan su formato de intercambio UTF-8 con BOM, coma y punto decimal.
+
+Ruta autenticada `GET /api/investigador/exportaciones/resultados.xlsx`. Usa los mismos filtros validados de entorno, sesión, bloque, versión, estado y método que los CSV. El método limita Vinculaciones e Intervalos y el resumen acústico de Bloques. Los ensayos conservan su granularidad. Las hojas reúnen las consultas en una instantánea de PostgreSQL de solo lectura. Una consulta vacía entrega encabezados y metadatos. El libro emplea el esquema técnico común de CSV y su diccionario de campos.
+
+Identificadores, fechas ISO 8601, hashes y texto se conservan como texto. Las magnitudes representables en Excel quedan numéricas. Las cifras que exceden su capacidad se conservan como texto sin redondeo silencioso. Un nulo queda como celda vacía. Los textos se escriben con tipo explícito, incluidas cadenas que empiezan con marcadores de fórmula. El archivo es XLSX sin macros, con encabezados inmovilizados y filtros en las seis hojas. Las tomas del banco técnico mantienen su CSV y su acceso separado. [Opciones de conversión de datos de Excel](https://support.microsoft.com/en-us/excel/data-import-and-analysis-options-in-excel).

@@ -1,11 +1,13 @@
 """Panel descriptivo y descargas privadas del investigador."""
+from django.db import connection, transaction
 from django.db.models import F
 from django.shortcuts import get_object_or_404
 from django.views.decorators.cache import never_cache
 from rest_framework.decorators import api_view
 from rest_framework.response import Response
 
-from .exportacion import ESQUEMAS, filas_diccionario, filas_ensayos, filas_resultados, respuesta_csv
+from .exportacion import COLUMNAS_DICCIONARIO, ESQUEMAS, filas_diccionario, filas_ensayos, filas_resultados, respuesta_csv
+from .exportacion_excel import LimiteExcel, respuesta_excel
 from .models import ImportacionAcustica, Percepcion, Sesion, VinculoAcustico
 from .resultados import (FiltrosSesiones, bloques_consulta, conteos_pendientes, intervalos_vinculados,
                          resumen_bloque, resumen_percepcion, resumen_sesion, sesiones_consulta, validar_filtros)
@@ -74,9 +76,23 @@ def descargar(request, tipo):
     filtros = validar_filtros(request)
     entorno = filtros['entorno']
     if tipo == 'diccionario':
-        columnas = ('archivo', 'granularidad', 'columna', 'tipo', 'unidad', 'regla', 'nulo')
-        return respuesta_csv(tipo, entorno, columnas, filas_diccionario())
+        return respuesta_csv(tipo, entorno, COLUMNAS_DICCIONARIO, filas_diccionario())
     if tipo not in ESQUEMAS:
         return Response({'detalle': 'Archivo CSV desconocido.'}, status=404)
     filas = filas_ensayos(filtros) if tipo == 'ensayos' else filas_resultados(tipo, filtros)
     return respuesta_csv(tipo, entorno, ESQUEMAS[tipo], filas)
+
+
+@never_cache
+@api_view(['GET'])
+@investigador
+def descargar_excel(request):
+    filtros = validar_filtros(request)
+    try:
+        with transaction.atomic():
+            # Las hojas deben consultar la misma instantánea aunque cambie una sesión durante la descarga.
+            with connection.cursor() as cursor:
+                cursor.execute('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY')
+            return respuesta_excel(filtros)
+    except LimiteExcel as error:
+        return Response({'detalle': str(error)}, status=422)
