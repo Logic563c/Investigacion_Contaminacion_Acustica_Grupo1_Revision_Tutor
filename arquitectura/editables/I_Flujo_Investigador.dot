@@ -1,0 +1,11 @@
+digraph G {
+graph [rankdir=TB,bgcolor="white",pad=.19,nodesep=.32,ranksep=.48,splines=polyline,fontname="Arial",fontsize=13,labelloc=t,labeljust=l];
+node [shape=box,style="solid,filled",fillcolor="white",color="black",fontcolor="black",fontname="Arial",fontsize=12,margin=".14,.09"];
+edge [color="black",fontcolor="black",fontname="Arial",fontsize=10,arrowsize=.75];
+log [label="Acceso del investigador"]; ok [shape=diamond,label="¿Autorizado?"]; err [label="Mensaje y reintento"];
+sel [label="Buscar, filtrar y seleccionar sesión/bloque"]; fi [label="Revisar contexto y registrar ficha"];
+imp [label="Importar XLSX sintético"]; vin [label="Asignar importación y método\nVerificar ventana y cobertura"];
+pan [label="Panel por sesión\nCognición, acústica y NC"]; e [label="Descargar CSV filtrado"]; sal [label="Cerrar sesión"];
+log->ok;ok->err[label=" no"];err->log;ok->sel[label=" sí"];sel->fi->imp->vin->pan;sel->pan[label=" consultar existente"];pan->e->sal;
+
+}

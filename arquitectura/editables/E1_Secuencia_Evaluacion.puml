@@ -1,0 +1,31 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+hide footbox
+actor Participante as P
+participant "React (Go/No-Go)" as R
+participant "API Django REST" as A
+database PostgreSQL as D
+P -> R: Aceptar demostración, iniciar sesión
+R -> A: POST /api/sesiones/
+A -> D: Registrar sesión y emitir token
+P -> R: Practicar / iniciar evaluación
+R -> A: POST /api/sesiones/{id}/bloques/
+A -> D: Guardar configuración y secuencia
+loop Por ensayo
+  R -> R: Presentar estímulo y registrar reloj local
+  R -> A: POST ensayo con número, estado y latencia
+  A -> D: Persistir por bloque y número
+end
+alt Recarga antes del cierre
+  R -> A: Consultar estado y registrar abandono
+else Bloque completo
+  R -> A: Cerrar bloque y enviar cuestionario
+  A -> D: Calcular métricas y guardar percepción
+  R -> A: GET resultado del bloque
+  A --> R: Desempeño y estado metodológico
+end
+@enduml

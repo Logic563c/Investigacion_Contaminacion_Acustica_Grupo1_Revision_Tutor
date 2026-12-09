@@ -1,0 +1,10 @@
+digraph G {
+graph [rankdir=TB,bgcolor="white",pad=.19,nodesep=.32,ranksep=.48,splines=polyline,fontname="Arial",fontsize=13,labelloc=t,labeljust=l];
+node [shape=box,style="solid,filled",fillcolor="white",color="black",fontcolor="black",fontname="Arial",fontsize=12,margin=".14,.09"];
+edge [color="black",fontcolor="black",fontname="Arial",fontsize=10,arrowsize=.75];
+plan [label="Planificación ACT-01 a ACT-18"]; s1 [label="Sprint 1\nRutas y datos preliminares"]; s2 [label="Sprint 2\nBloques, ensayos y métricas"];
+s3 [label="Sprint 3\nXLSX y vínculo temporal"];s4 [label="Sprint 4\nPanel, CSV y UI/UX"]; qa [label="Revisión técnica\npytest, Playwright y datos de control"]; it [label="Correcciones y nueva comprobación"];
+de [label="Entrega versionada\nGit local, ZIP y Compose"];local [label="Despliegue Compose en equipo del grupo",style=dashed];
+plan->s1->s2->s3->s4->qa->de->local; qa->it;it->qa;
+
+}

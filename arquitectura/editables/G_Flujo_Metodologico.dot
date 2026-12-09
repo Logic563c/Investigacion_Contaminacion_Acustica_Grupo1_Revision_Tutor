@@ -1,0 +1,15 @@
+digraph G {
+graph [rankdir=TB,bgcolor="white",pad=.19,nodesep=.32,ranksep=.48,splines=polyline,fontname="Arial",fontsize=13,labelloc=t,labeljust=l];
+node [shape=box,style="solid,filled",fillcolor="white",color="black",fontcolor="black",fontname="Arial",fontsize=12,margin=".14,.09"];
+edge [color="black",fontcolor="black",fontname="Arial",fontsize=10,arrowsize=.75];
+plan [label="Preparar espacio y protocolo\nAutorización, muestra y equipo",style=dashed];
+demo [label="Prototipo demo\nConsentimiento técnico, ficha e identificación",fillcolor="#f1f1f1"];
+gol [label="Ejecutar práctica y Go/No-Go\nRegistrar percepción tras el bloque",fillcolor="#f1f1f1"];
+ac [label="Importar serie sintética y vincular ventana\nComprobar integridad y cobertura",fillcolor="#f1f1f1"];
+exp [label="Contrastar PostgreSQL, API y CSV"];
+med [label="Medir exposición y validar instrumento\nProcedimiento físico y control de contexto",style=dashed];
+est [label="Analizar asociaciones del estudio\nTratar repetición y factores de confusión",style=dashed];
+plan->med [style=dashed];med->est [style=dashed];demo->gol->ac->exp;plan->demo [style=dotted];
+{rank=same;gol;med}{rank=same;ac;est}
+
+}

@@ -1,0 +1,11 @@
+digraph G {
+graph [rankdir=TB,bgcolor="white",pad=.19,nodesep=.32,ranksep=.48,splines=polyline,fontname="Arial",fontsize=13,labelloc=t,labeljust=l];
+node [shape=box,style="solid,filled",fillcolor="white",color="black",fontcolor="black",fontname="Arial",fontsize=12,margin=".14,.09"];
+edge [color="black",fontcolor="black",fontname="Arial",fontsize=10,arrowsize=.75];
+p [label="Código seudónimo"];s [label="Sesión · UUID / entorno"];b [label="Bloque · UUID / versión"];e [label="Ensayo · orden / tiempo"];
+f [label="Ficha vigente y percepción"];x [label="XLSX · SHA-256"];i [label="Importación · ID / zona / desfase"];
+a [label="Medición · fecha corregida / nivel"];v [label="Vínculo · bloque + método"];csv [shape=note,label="CSV reproducibles\nBloques, ensayos, intervalos, vínculos y diccionario"];
+p->s->b->e;s->f;x->i->a;a->v [label=" solapamiento"];b->v; b->csv;e->csv;v->csv;f->csv;
+{rank=same;p;x}{rank=same;s;i}{rank=same;b;a}{rank=same;e;v}
+
+}

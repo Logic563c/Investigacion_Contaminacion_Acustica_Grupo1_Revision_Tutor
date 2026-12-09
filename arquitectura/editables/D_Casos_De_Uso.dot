@@ -1,0 +1,16 @@
+digraph G {
+graph [rankdir=TB,bgcolor="white",pad=.19,nodesep=.32,ranksep=.48,splines=polyline,fontname="Arial",fontsize=13,labelloc=t,labeljust=l];
+node [shape=box,style="solid,filled",fillcolor="white",color="black",fontcolor="black",fontname="Arial",fontsize=12,margin=".14,.09"];
+edge [color="black",fontcolor="black",fontname="Arial",fontsize=10,arrowsize=.75];
+p [shape=plaintext,label="«actor»\nParticipante"]; i [shape=plaintext,label="«actor»\nInvestigador"];
+subgraph cluster_sistema { label="Prototipo ESPE"; color=black; node [shape=ellipse];
+cons [label="Consentir e iniciar"];eva [label="Practicar y evaluar"];cue [label="Registrar percepción"]; cierre [label="Consultar resultado"];
+entrar [label="Autenticarse"]; fich [label="Gestionar ficha"]; vinc [label="Importar y vincular"]; pan [label="Consultar panel y exportar"];
+{rank=same;cons;eva;cue;cierre}{rank=same;entrar;fich;vinc;pan}
+cons -> eva [style=invis];eva -> cue [style=invis];cue -> cierre [style=invis];
+entrar -> fich [style=invis];fich -> vinc [style=invis];vinc -> pan [style=invis];
+}
+p -> {cons eva cue cierre} [arrowhead=none]; i -> {entrar fich vinc pan} [arrowhead=none];
+cue -> cierre [style=dashed,label=" percepción requerida"]; entrar -> pan [style=dashed,label=" sesión autorizada"];
+
+}

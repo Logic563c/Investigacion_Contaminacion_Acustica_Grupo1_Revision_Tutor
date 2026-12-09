@@ -1,0 +1,17 @@
+digraph prisma {
+  graph [bgcolor="white",pad=.15,ranksep=.27,nodesep=.26,splines=polyline];
+  node [shape=box,style=solid,color=black,fontcolor=black,fontname="Arial",fontsize=12,margin=".13,.08"];
+  edge [color=black,arrowsize=.65];
+  ident [label="Identificación en octubre de 2026 (n = 1561)\nWeb of Science 1048 · IEEE Xplore 405 · ScienceDirect 108"];
+  retiro [label="Retirados antes del cribado\n187 duplicados · 1 fuera del período"];
+  crib [label="Registros cribados (n = 1373)"];
+  desc [label="Excluidos por título o resumen\n(n = 1343)"];
+  texto [label="Textos buscados (n = 30)"];
+  inac [label="Textos no recuperados\n(n = 6)"];
+  eval [label="Textos evaluados (n = 24)"];
+  excl [label="Excluidos por entorno (n = 3)\n o resultado no pertinente (n = 1)"];
+  incl [label="Publicaciones incluidas\nCorpus histórico (n = 20)",penwidth=1.5];
+  {rank=same; ident;retiro} {rank=same; crib;desc} {rank=same; texto;inac} {rank=same; eval;excl}
+  ident -> crib -> texto -> eval -> incl;
+  ident -> retiro; crib -> desc; texto -> inac; eval -> excl;
+}

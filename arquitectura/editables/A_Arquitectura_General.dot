@@ -1,0 +1,17 @@
+digraph G {
+graph [rankdir=TB,bgcolor="white",pad=.19,nodesep=.32,ranksep=.48,splines=polyline,fontname="Arial",fontsize=13,labelloc=t,labeljust=l];
+node [shape=box,style="solid,filled",fillcolor="white",color="black",fontcolor="black",fontname="Arial",fontsize=12,margin=".14,.09"];
+edge [color="black",fontcolor="black",fontname="Arial",fontsize=10,arrowsize=.75];
+a [label="Participante\nGo/No-Go y percepción"]; b [label="Investigador\nContexto, acústica y resultados"];
+{rank=same; a;b}
+nav [label="Presentación · React y Chart.js\nEventos de teclado, formularios y consulta descriptiva",fillcolor="#f1f1f1"];
+api [label="Servicios · Django REST Framework\nSesión seudónima / autorización del investigador"];
+log [label="Lógica del dominio\nEvaluación, importación, vinculación e indicadores"];
+db [shape=cylinder,label="Persistencia · PostgreSQL 16\nEntidades relacionales y registros versionados"];
+sono [label="Sonómetro externo previsto\nArchivo a validar"];
+arch [label="XLSX sintético disponible\nImportación manual"];
+{rank=same; api;arch}
+a -> nav; b -> nav; nav -> api [label=" HTTP / JSON y CSV",dir=both];
+api -> log; log -> db [dir=both,label=" ORM / SQL"]; sono -> arch [style=dashed,label=" recurso futuro"]; arch -> api [label=" archivo"];
+
+}

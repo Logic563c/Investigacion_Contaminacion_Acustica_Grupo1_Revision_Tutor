@@ -1,0 +1,59 @@
+# PERFIL DE PRODUCCIÓN (despliegue de ACT-18). Uso:
+#   docker compose -f docker-compose.prod.yml --env-file .env.prod up --build -d
+# Sigue ligado a 127.0.0.1. Exponerlo a otra red exige HTTPS (proxy inverso), COOKIES_SEGURAS=1,
+# revisar DJANGO_ALLOWED_HOSTS/CSRF_TRUSTED_ORIGINS y la autorización institucional.
+# Usa un volumen DISTINTO del de desarrollo: no mezcla los datos de demostración con otro entorno.
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: investigacion_acustica
+      POSTGRES_USER: investigador
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Defina POSTGRES_PASSWORD en .env.prod}
+    volumes:
+      - datos_postgresql_prod:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U investigador -d investigacion_acustica"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  api:
+    build:
+      context: ./backend
+      args:
+        REQUISITOS: requirements.txt
+    environment:
+      DJANGO_DEBUG: "0"
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:?Defina DJANGO_SECRET_KEY en .env.prod}
+      DJANGO_ALLOWED_HOSTS: ${DJANGO_ALLOWED_HOSTS:-localhost,127.0.0.1}
+      CSRF_TRUSTED_ORIGINS: ${CSRF_TRUSTED_ORIGINS:-http://localhost:8080,http://127.0.0.1:8080}
+      COOKIES_SEGURAS: ${COOKIES_SEGURAS:-0}
+      DB_NAME: investigacion_acustica
+      DB_USER: investigador
+      DB_PASSWORD: ${POSTGRES_PASSWORD}
+      DB_HOST: db
+      DB_PORT: "5432"
+      ENTORNO_RECOLECCION: ${ENTORNO_RECOLECCION:-demo}
+      RECOLECCION_PILOTO_HABILITADA: ${RECOLECCION_PILOTO_HABILITADA:-0}
+      CONSENTIMIENTO_PILOTO_VERSION: ${CONSENTIMIENTO_PILOTO_VERSION:-}
+      BANCO_INSTRUMENTAL_HABILITADO: ${BANCO_INSTRUMENTAL_HABILITADO:-0}
+    depends_on:
+      db:
+        condition: service_healthy
+    command: sh -c "python manage.py migrate --noinput && gunicorn config.wsgi:application --bind 0.0.0.0:8000 --workers 3 --access-logfile -"
+    restart: unless-stopped
+
+  web:
+    build:
+      context: ./frontend
+      target: produccion
+    depends_on:
+      - api
+    ports:
+      - "127.0.0.1:${PUERTO_WEB_DEMO:-8080}:80"
+    restart: unless-stopped
+
+volumes:
+  datos_postgresql_prod:

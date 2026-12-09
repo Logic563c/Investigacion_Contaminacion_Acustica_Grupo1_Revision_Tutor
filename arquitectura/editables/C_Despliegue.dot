@@ -1,0 +1,15 @@
+digraph G {
+graph [rankdir=TB,bgcolor="white",pad=.19,nodesep=.32,ranksep=.48,splines=polyline,fontname="Arial",fontsize=13,labelloc=t,labeljust=l];
+node [shape=box,style="solid,filled",fillcolor="white",color="black",fontcolor="black",fontname="Arial",fontsize=12,margin=".14,.09"];
+edge [color="black",fontcolor="black",fontname="Arial",fontsize=10,arrowsize=.75];
+outside [label="Sonómetro previsto\nArchivo mediante transferencia manual",style=dashed];
+subgraph cluster_windows { label="Equipo Windows · puertos publicados solo en 127.0.0.1"; color=black;
+nav [label="Navegador\nDesarrollo 5173 · producción 8080"];
+subgraph cluster_docker { label="Docker Desktop · red Compose por proyecto";color=black;
+web [label="web\nVite 5173 / nginx 80"];api [label="api\nDjango 8000 / gunicorn 8000"];db [shape=cylinder,label="db · PostgreSQL 16\n5432 interno"];
+vol [shape=folder,label="Volumen persistente\nDesarrollo: datos_postgresql\nProducción: datos_postgresql_prod"];
+web -> api [label=" /api, mismo origen"]; api -> db [label=" TCP 5432"]; db -> vol;
+}
+nav -> web; vin [shape=plaintext,label="Desarrollo adicional: API 8000 y DB 5433 publicados.\nProducción publica solo el frontend."]; {rank=same;nav;vin} }
+outside -> nav [style=dashed,label=" archivo importado"];
+}

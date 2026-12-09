@@ -1,0 +1,11 @@
+digraph G {
+graph [rankdir=TB,bgcolor="white",pad=.19,nodesep=.32,ranksep=.48,splines=polyline,fontname="Arial",fontsize=13,labelloc=t,labeljust=l];
+node [shape=box,style="solid,filled",fillcolor="white",color="black",fontcolor="black",fontname="Arial",fontsize=12,margin=".14,.09"];
+edge [color="black",fontcolor="black",fontname="Arial",fontsize=10,arrowsize=.75];
+in [label="Inicio y consentimiento"]; dec [shape=diamond,label="¿Acepta?"]; cod [label="Código, sesión e instrucciones"];
+prac [label="Práctica con retroalimentación"]; apt [shape=diamond,label="¿Superada?"]; gol [label="Evaluación temporizada"];
+rec [shape=diamond,label="¿Recarga o retiro?"]; aba [label="Registrar abandono\ny recuperar sesión"]; per [label="Cuestionario de percepción"]; fin [label="Resultados y cierre"]; sal [label="Salir"];
+in->dec;dec->sal[label=" no"];dec->cod[label=" sí"];cod->prac->apt;apt->prac[label=" reintentar"];apt->sal[label=" límite de intentos"];apt->gol[label=" sí"];
+gol->rec;rec->aba[label=" sí"];aba->gol[label=" nuevo bloque"];rec->per[label=" completado"];per->fin;
+
+}

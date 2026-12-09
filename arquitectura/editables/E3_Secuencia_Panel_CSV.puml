@@ -1,0 +1,25 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+hide footbox
+actor Investigador as I
+participant React as R
+participant "API Django REST" as A
+database PostgreSQL as D
+I -> R: Entrar y elegir sesión + filtros
+R -> A: GET resultados de la sesión
+alt Sesión sin permisos
+  A --> R: HTTP 403
+else Acceso autorizado
+  A -> D: Consultar bloques, contexto y vínculos
+  A --> R: JSON por sesión y método
+  R -> R: Chart.js y tablas, NC para nulos
+  I -> R: Elegir tipo de exportación
+  R -> A: GET exportaciones/{tipo}.csv
+  A -> D: Consulta por alcance y granularidad
+  A --> R: CSV UTF-8, precisión y trazabilidad
+end
+@enduml

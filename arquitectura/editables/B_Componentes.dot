@@ -1,0 +1,16 @@
+digraph G {
+graph [rankdir=TB,bgcolor="white",pad=.19,nodesep=.32,ranksep=.48,splines=polyline,fontname="Arial",fontsize=13,labelloc=t,labeljust=l];
+node [shape=box,style="solid,filled",fillcolor="white",color="black",fontcolor="black",fontname="Arial",fontsize=12,margin=".14,.09"];
+edge [color="black",fontcolor="black",fontname="Arial",fontsize=10,arrowsize=.75];
+p [shape=component,label="Frontend React\nParticipante + investigador"]; gw [shape=component,label="API REST\nRutas, validación y permisos"];
+auth [shape=component,label="Autenticación, sesión\ny seudónimo"];
+eva [shape=component,label="Evaluación cognitiva\nBloque y ensayo"];
+acu [shape=component,label="Gestión acústica\nImportar y vincular"];
+res [shape=component,label="Panel y CSV\nResultados e intervalos"];
+met [shape=component,label="Métricas cognitivas"]; ind [shape=component,label="Indicadores acústicos"];
+pg [shape=component,label="ORM Django / PostgreSQL"];
+p -> gw [label=" API HTTP"]; gw -> {auth eva acu res}; eva -> met; acu -> ind;
+{rank=same;auth;eva;acu;res}{rank=same;met;ind}
+auth -> pg; met -> pg; ind -> pg; res -> pg;
+
+}

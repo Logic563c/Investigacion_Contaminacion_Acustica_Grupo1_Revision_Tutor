@@ -1,0 +1,26 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+hide footbox
+actor Investigador as I
+participant React as R
+participant "API Django REST" as A
+database PostgreSQL as D
+I -> R: Seleccionar sesión y XLSX sintético
+R -> A: POST importación (multipart, CSRF)
+A -> A: Validar formato, zona, intervalos y procedencia
+alt Archivo inválido o duplicado
+  A --> R: Mensaje recuperable
+else Archivo aceptado
+  A -> D: Guardar importación, SHA-256 y mediciones
+  I -> R: Elegir bloque y método de ventana
+  R -> A: POST vínculo (CSRF)
+  A -> D: Consultar intervalos y límites del bloque
+  A -> A: Solapamiento y cálculo acústico
+  A -> D: Guardar vínculo e indicadores
+  A --> R: Indicadores, cobertura y procedencia
+end
+@enduml

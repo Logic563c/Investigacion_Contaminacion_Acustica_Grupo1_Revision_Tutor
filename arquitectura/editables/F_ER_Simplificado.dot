@@ -1,0 +1,13 @@
+digraph G {
+graph [rankdir=TB,bgcolor="white",pad=.19,nodesep=.32,ranksep=.48,splines=polyline,fontname="Arial",fontsize=13,labelloc=t,labeljust=l];
+node [shape=box,style="solid,filled",fillcolor="white",color="black",fontcolor="black",fontname="Arial",fontsize=12,margin=".14,.09"];
+edge [color="black",fontcolor="black",fontname="Arial",fontsize=10,arrowsize=.75];
+node [shape=record];
+p [label="{Participante|PK código}"]; s [label="{Sesión|PK id}"]; b [label="{Bloque|PK id}"]; e [label="{Ensayo|PK id}"];
+f [label="{Ficha de sala|PK id}"]; q [label="{Percepción|PK id}"]; i [label="{Importación acústica|PK id}"];
+m [label="{Medición acústica|PK id}"]; v [label="{Vínculo acústico|PK id}"];
+p->s[label="1 a 0..N"];s->{b f i q m}[label="1 a 0..N"];b->e[label="1 a 0..N"];b->q[style=dashed,label=" bloque opcional"];
+i->m[style=dashed,label=" importación opcional"];b->v[label="1 a 0..N"];i->v[label="1 a 0..N"];
+{rank=same;b;f;i}{rank=same;e;q;v;m}
+
+}

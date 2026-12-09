@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+*.sql
+*.dump
+**/.env*
+**/*.key
+**/*.pem
+**/privado
+**/credenciales
+**/.tmp

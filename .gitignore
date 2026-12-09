@@ -1,0 +1,48 @@
+# Secretos y configuraciones locales
+secrets/
+credenciales/
+datos_privados/
+*.pem
+*.key
+*.pfx
+*.tmp
+.temp/
+.cache/
+.env
+.env.*
+!.env.example
+# Respaldos y volcados de base de datos (pueden contener datos personales)
+*.sql.bak
+respaldo*.sql
+*.dump
+backups/
+respaldos/
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+.venv-e2e/
+venv/
+# Node
+node_modules/
+dist/
+# Pruebas de navegador
+e2e/salida/
+# Sistema y editores
+*.sqlite3
+.DS_Store
+.vscode/
+
+tokens/
+private/
+.tmp/
+temp/
+*.bak
+backup_*
+duplicados/
+
+# Muestras instrumentales, fichas con serie y expedientes privados
+/instrumentacion/privado/
+/instrumentacion/muestras_originales/
+/evidencias/privado/

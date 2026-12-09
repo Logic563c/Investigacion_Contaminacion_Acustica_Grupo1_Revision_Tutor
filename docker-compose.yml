@@ -1,0 +1,64 @@
+# DESARROLLO LOCAL. Todos los puertos quedan ligados a 127.0.0.1 (solo este equipo).
+# El volumen datos_postgresql conserva la base existente: no use `docker compose down -v`.
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: investigacion_acustica
+      POSTGRES_USER: investigador
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Defina POSTGRES_PASSWORD en .env (la misma con la que se creó la base)}
+    volumes:
+      - datos_postgresql:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U investigador -d investigacion_acustica"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    ports:
+      - "127.0.0.1:5433:5432"
+
+  api:
+    build:
+      context: ./backend
+      args:
+        REQUISITOS: requirements-dev.txt
+    environment:
+      DJANGO_DEBUG: "1"
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:?Defina DJANGO_SECRET_KEY en .env}
+      DJANGO_ALLOWED_HOSTS: localhost,127.0.0.1,api
+      DB_NAME: investigacion_acustica
+      DB_USER: investigador
+      DB_PASSWORD: ${POSTGRES_PASSWORD}
+      DB_HOST: db
+      DB_PORT: "5432"
+      CSRF_TRUSTED_ORIGINS: http://localhost:5173,http://127.0.0.1:5173
+      CORS_ALLOWED_ORIGINS: http://localhost:5173,http://127.0.0.1:5173
+      ENTORNO_RECOLECCION: ${ENTORNO_RECOLECCION:-demo}
+      RECOLECCION_PILOTO_HABILITADA: ${RECOLECCION_PILOTO_HABILITADA:-0}
+      CONSENTIMIENTO_PILOTO_VERSION: ${CONSENTIMIENTO_PILOTO_VERSION:-}
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - ./backend:/app
+    ports:
+      - "127.0.0.1:8000:8000"
+    command: sh -c "python manage.py migrate --noinput && python manage.py runserver 0.0.0.0:8000"
+
+  web:
+    build:
+      context: ./frontend
+      target: desarrollo
+    depends_on:
+      - api
+    environment:
+      API_PROXY_TARGET: http://api:8000
+      VITE_BIND: 0.0.0.0
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    ports:
+      - "127.0.0.1:5173:5173"
+
+volumes:
+  datos_postgresql:
