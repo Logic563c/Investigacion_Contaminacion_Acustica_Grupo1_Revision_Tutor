@@ -25,10 +25,14 @@ La aceptación de la línea de desarrollo `63818cf7560d7e844077e31e5d842d7d38220
 
 La comprobación privada recuperó 120 registros por USB HID y verificó importación autenticada, rechazo de duplicados, gráfica y exportación con procedencia en una réplica nativa. Los niveles se describen como **niveles indicados**. La semántica temporal, sincronización, formato nativo SoundLab y aptitud metrológica siguen pendientes.
 
-La copia de revisión usa datos sintéticos o de demostración y mantiene desactivado el banco instrumental por defecto. **El piloto científico sigue bloqueado.** La usabilidad con personas, la apertura en Excel de escritorio y la aprobación científica tienen comprobaciones propias pendientes.
+La copia de revisión usa datos sintéticos o de demostración y mantiene desactivado el banco instrumental por defecto. **El piloto científico sigue bloqueado.** Permanecen pendientes la usabilidad con personas y la aprobación científica.
 
 [Inicio de demostración](evidencias_sprint4/pantallas/00_inicio.png) · [Pantalla de práctica](evidencias_sprint4/pantallas/05_practica.png).
 
 ## Seguimiento de exportaciones
 
-La consulta del investigador incorpora un XLSX integrado con datos y metadatos del alcance seleccionado. La exportación reutiliza los datos, permisos y filtros del CSV. La prueba selectiva verificó equivalencia API–CSV–XLSX y la descarga autenticada en navegador a 1440, 390 y 320 px. Excel de escritorio se verifica por separado. En el entorno privado también se completó el recorrido autenticado del banco en Docker con 120 niveles y control de duplicados. La copia de revisión conserva el banco desactivado por defecto y el piloto científico bloqueado. [Formato y uso](EXPORTACION_CSV.md).
+La consulta del investigador incorpora un XLSX integrado con datos y metadatos del alcance seleccionado. La exportación reutiliza los datos, permisos y filtros del CSV. La prueba selectiva verificó equivalencia API–CSV–XLSX y la descarga autenticada en navegador a 1440, 390 y 320 px. Excel de escritorio abrió y cotejó el libro XLSX. La importación controlada de CSV sigue pendiente. En el entorno privado también se completó el recorrido autenticado del banco en Docker con 120 niveles y control de duplicados. [Formato y uso](EXPORTACION_CSV.md) · [Cotejo en Excel](VALIDACION_XLSX.md).
+
+## Recorrido selectivo del 10 de diciembre
+
+El candidato `cfa7149` se verificó en Windows con PostgreSQL 16.12 aislado, seis migraciones, Django 5.2.19, el frontend compilado con Vite 7.3.8 y Chrome automatizado. El recorrido completó práctica, 20 ensayos simulados, cuestionario, login de investigador, ficha, importación y vínculo sintéticos. Se dibujaron cuatro gráficos y se descargó un XLSX por bloque con seis hojas. El libro coincide con la API en exactitud y mediana de latencia. La solicitud anónima obtuvo HTTP 403. Compose validó la configuración. Docker Desktop no expuso el motor Linux en esta sesión y su arranque queda pendiente. [Prueba reproducible](../e2e/prueba_reunion.py).

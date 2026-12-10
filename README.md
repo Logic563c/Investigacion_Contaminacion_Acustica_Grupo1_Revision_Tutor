@@ -1,44 +1,64 @@
-# Contaminación acústica y concentración en ambientes universitarios
+# Evaluación de la contaminación acústica y su efecto sobre la concentración en ambientes universitarios
 
-**Universidad de las Fuerzas Armadas ESPE · Lectura y Escritura de Textos Académicos · NRC 36676 · Grupo 1**
+**Universidad de las Fuerzas Armadas ESPE · Ingeniería en Tecnologías de la Información**
 
-**Integrantes.** Amaro Benjamin Caiza Sandoval y Jeremy Alexander Vilaña Guamán. **Tutor.** Ing. César Chiliquinga, Mgtr.
+**Lectura y Escritura de Textos Académicos · NRC 36676 · Grupo 1**
 
-**Tema.** Evaluación de la contaminación acústica y su efecto sobre la concentración en ambientes universitarios.
+**Integrantes** · Amaro Benjamín Caiza Sandoval y Jeremy Alexander Vilaña Guamán
 
-El proyecto plantea estudiar la relación entre el ruido ambiental y la concentración en aulas y bibliotecas universitarias. Reúne la revisión bibliográfica, el diseño del estudio y un aplicativo de demostración que registra respuestas a una tarea visual Go/No-Go y las vincula con intervalos acústicos sintéticos.
+**Tutor** · Ing. César Chiliquinga, Mgtr. · **Docente** · Ing. Graciela Guerrero
 
-El objetivo de investigación es evaluar esa relación mediante medidas acústicas, indicadores de desempeño y percepción. El objetivo técnico es comprobar que el aplicativo registra, vincula y exporta esos datos con su procedencia y reglas de cálculo.
+## Problema y objetivo
 
-**Estado.** Avance académico U1–U2 y prototipo Go/No-Go de cuatro sprints. El **piloto científico sigue bloqueado**. La demostración usa sesiones de prueba e intervalos acústicos sintéticos.
+El proyecto estudia la relación entre el ruido ambiental y la concentración en aulas y bibliotecas universitarias. El diseño combina medidas acústicas de un sonómetro externo, desempeño en una tarea visual Go/No-Go y un cuestionario de percepción. El objetivo técnico es registrar, vincular y exportar esos datos con procedencia y reglas de cálculo reproducibles.
 
-## Revisión académica
+## Estado de la revisión
 
-| Material | Dónde empezar |
-| --- | --- |
-| Artículo científico y avance U2 | [Estado académico](documentacion/ESTADO_ACADEMICO_TUTOR.md) · [manuscrito LNCS](articulo/main.tex) · [sección de arquitectura e implementación](articulo/seccion3.tex) |
-| Correcciones de primera unidad | [Estado de las 22 observaciones y versiones de referencia](documentacion/ESTADO_ACADEMICO_TUTOR.md#primera-unidad) |
-| Revisión bibliográfica y PRISMA | [Estado del cribado](investigacion/bibliografia/ESTADO_CRIBADO.md) · [diagrama histórico de octubre](arquitectura/pdf/L_PRISMA_Historico_Octubre.pdf) · [fuente editable](arquitectura/editables/L_PRISMA_Historico_Octubre.dot) |
-| Planificación de los cuatro sprints | [Actividades ACT-01 a ACT-18](documentacion/PLANIFICACION_SPRINTS_TUTOR.md) |
-| Arquitectura y diagramas | [Arquitectura general](arquitectura/svg/A_Arquitectura_General.svg) · [modelo de datos](arquitectura/svg/F_ER_Simplificado.svg) · [despliegue](arquitectura/svg/C_Despliegue.svg) · [diagramas editables](arquitectura/editables/) |
+El avance académico U1–U2 acompaña un prototipo técnico de cuatro sprints. La demostración local usa sesiones de prueba e intervalos acústicos sintéticos. El banco instrumental autónomo está desactivado en la copia de revisión. El piloto científico sigue bloqueado.
 
-La versión U1–U2 es un borrador de revisión. Quedan pendientes el contraste académico de la sección de implementación con el cierre técnico, la revisión de las observaciones U1 y la comprobación de la compilación en Overleaf. La integración del nuevo cribado bibliográfico continúa pendiente.
+El PDF del artículo se incorporará cuando exista una versión autorizada para publicación. [Estado académico](documentacion/ESTADO_ACADEMICO_TUTOR.md) · [Fuente LNCS](articulo/main.tex) · [Cribado bibliográfico](investigacion/bibliografia/ESTADO_CRIBADO.md).
 
-## Ejecutar y comprobar el prototipo
+## Arquitectura general
 
-| Material | Dónde empezar |
-| --- | --- |
-| Instalación desde cero | [Manual para Windows y Docker Desktop](documentacion/INSTALACION_LIMPIA_TUTOR.md) |
-| Recorrido de demostración | [Guía para el tutor](documentacion/GUIA_DEMOSTRACION_TUTOR.md) |
-| Código fuente | [Backend Django/DRF](backend/) · [frontend React/Vite](frontend/) · [migraciones de PostgreSQL](backend/nucleo/migrations/) |
-| Docker y PostgreSQL | [Compose de demostración local](docker-compose.prod.yml) · [Compose de desarrollo](docker-compose.yml) · [plantilla de variables](.env.example) |
-| Instrumentación WT1355A | [Alcance de la integración y límites](documentacion/REVISION_TECNICA_TUTOR.md#instrumentación-wt1355a) · [adaptador de importación](backend/nucleo/instrumental.py) |
-| Pruebas, evidencias y aceptación técnica | [Resumen de aceptación y evidencias reproducibles](documentacion/REVISION_TECNICA_TUTOR.md) · [pruebas del backend](backend/nucleo/) · [recorrido automatizado](e2e/prueba_navegador.py) · [formato CSV](documentacion/EXPORTACION_CSV.md) |
+React/Vite y Chart.js presentan la tarea y el panel. Django REST Framework valida el acceso, calcula resultados y genera exportaciones. PostgreSQL conserva los registros. Docker Compose arranca la demostración local.
 
-## Versiones de referencia
+![Arquitectura general del prototipo Grupo 1](arquitectura/svg/A_Arquitectura_General.svg)
 
-- Cierre de Sprint 4 del 7 de diciembre de 2026. Etiqueta `v0.5.0-sprint4` en `9d85f6f`.
-- Base académica U1–U2 en `ccc84ad`. La base compartida añadía coordinación y revalidación en `a02a58a`.
-- Cierre técnico e integración WT1355A del 9 de diciembre de 2026 en `63818cf7560d7e844077e31e5d842d7d3822065b`.
+[Vista de despliegue](arquitectura/svg/C_Despliegue.svg) · [Fuentes de los diagramas](arquitectura/editables/).
 
-Las referencias identifican la procedencia en el repositorio de trabajo. Esta copia de revisión reúne los archivos destinados a consulta y demostración.
+## Modelo entidad–relación
+
+El diagrama de referencia presenta el flujo de participante seudónimo, sesión, bloque y ensayo. La ficha, la percepción y las importaciones aportan contexto. El esquema vigente añade la toma instrumental y sus niveles, con una FK interna que mantiene el banco separado de sesiones y bloques. [Diccionario físico PostgreSQL](documentacion/DICCIONARIO_FISICO_POSTGRESQL.md) · [Migraciones](backend/nucleo/migrations/).
+
+![Modelo entidad–relación del flujo de evaluación y acústica](arquitectura/svg/F_ER_Simplificado.svg)
+
+## Avance por sprint
+
+| Sprint | Actividades originales | Incremento verificable |
+| --- | --- | --- |
+| 1 · 15–17 nov. | **ACT-01** configuración base · **ACT-02** arquitectura y navegación · **ACT-03** entidades, persistencia y registro | Sesión seudónima registrada desde el navegador en PostgreSQL. |
+| 2 · 18–24 nov. | **ACT-04** secuencias versionadas · **ACT-05** estímulos y latencias · **ACT-06** clasificación y práctica · **ACT-07** interrupciones y denominadores · **ACT-08** integración de API y métricas | Go/No-Go con métricas por bloque y estimación de latencia por software. |
+| 3 · 25 nov.–1 dic. | **ACT-09** importación acústica · **ACT-10** indicadores y desfase · **ACT-11** ficha y percepción · **ACT-12** pruebas automatizadas · **ACT-13** vinculación | Ventana acústica reproducible con fuente sintética, ficha versionada y cuestionario. |
+| 4 · 2–8 dic. | **ACT-14** panel · **ACT-15** CSV · **ACT-16** integración · **ACT-17** correcciones y etiqueta · **ACT-18** despliegue local | Panel con gráficos y tablas, CSV y perfil Docker. El cierre posterior añadió el XLSX integrado. |
+
+[Planificación del tutor](documentacion/PLANIFICACION_SPRINTS_TUTOR.md).
+
+## Instrumentación WT1355A
+
+La comprobación técnica privada recuperó por USB HID 120 niveles indicados A/Slow a 1 s en una toma autónoma. El banco conserva la marca instrumental original y las huellas de origen. [Evidencia y alcance instrumental](documentacion/REVISION_TECNICA_TUTOR.md#instrumentación-wt1355a).
+
+## Evidencias y pruebas
+
+El candidato público `8132e7b` completó 35/35 comprobaciones en Docker con 21 pantallas examinadas con axe-core. Excel 16.0 abrió el libro XLSX y cotejó sus cinco hojas de datos. El libro incluye Metadatos. [Aceptación técnica por entorno y versión](documentacion/REVISION_TECNICA_TUTOR.md) · [Validación de escritorio](documentacion/VALIDACION_XLSX.md).
+
+## Instalación y demostración
+
+El aplicativo se ejecuta en localhost con un proyecto Docker y una base de demostración propios. El recorrido cubre participante, investigador, importación sintética, vinculación, panel y descarga. [Instalación en Windows](documentacion/INSTALACION_LIMPIA_TUTOR.md) · [Guía de demostración](documentacion/GUIA_DEMOSTRACION_TUTOR.md) · [Prueba selectiva](e2e/prueba_reunion.py).
+
+## Exportaciones
+
+En **Panel de resultados**, seleccione una sesión o un bloque y pulse **Descargar Excel (.xlsx)**. El libro incluye bloques, ensayos, intervalos acústicos, vinculaciones, diccionario y metadatos. Los CSV individuales conservan el contrato de intercambio. La importación controlada de CSV en Excel sigue pendiente. [Formatos, filtros y unidades](documentacion/EXPORTACION_CSV.md).
+
+## Limitaciones científicas
+
+La latencia es una estimación del software. El flujo sintético presenta LAeq,T y LA90 estimados y un máximo proxy. Quedan pendientes la semántica acústica de la toma USB HID, la aptitud metrológica en el sitio, la sincronización, las pruebas con personas y la revisión metodológica del tutor. [Alcance de aceptación](documentacion/REVISION_TECNICA_TUTOR.md).
